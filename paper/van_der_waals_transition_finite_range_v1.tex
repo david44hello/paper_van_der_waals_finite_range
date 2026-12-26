@@ -1,0 +1,557 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Weak Attraction of Long but Finite Range Makes the Density of Hard Spheres Jump, as in the Theory of van der Waals},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\allowdisplaybreaks[1]
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[The van der Waals transition at finite range]{Weak Attraction of Long but Finite Range Makes the Density of Hard Spheres Jump, as in the Theory of van~der~Waals}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B26; Secondary 82B05, 82B21, 60K35}
+\keywords{van der Waals theory, Maxwell construction, first-order phase transition, hard spheres, square well, Kac potentials, finite-range interactions, Gibbs measures, Shearer's inequality}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25654638}{December 26, 2026, 11:25 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/MGTJT.GJFMH}{mathpreprints.org/MGTJT.GJFMH}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Hard spheres with a weak attraction of long range should have a transition between a gas and a liquid. Lebowitz and Penrose derived the theory of van der Waals and Maxwell in 1966, in the limit in which the range of the attraction is infinite. We prove that the transition of this theory is there at finite range. For hard spheres in two or more dimensions with a weak attractive pair force of long but finite range, for example a wide and shallow square well, the pressure as a function of the chemical potential has a kink, and the free energy is exactly affine between two densities that are close to those of Maxwell's rule. This holds at almost every temperature at which the theory of van der Waals and Maxwell has a jump of the density, if the range is long enough, depending on the temperature. For each closed and bounded interval of such temperatures and each $\eta>0$ there is one force with a fixed finite range that has the transition at all temperatures of the interval, except for a set of measure at most $\eta$. We assume nothing about the hard spheres alone, and no expansion and no decay of correlations is used. So we do not know whether the dense phase is a liquid or a crystal. The forces act only between pairs, and all particles are of the same kind. The new step in the proof is to compare an equilibrium state with states that are glued together from pieces of independent copies of the same state.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/MGTJT.GJFMH}{mathpreprints.org/MGTJT.GJFMH} and \href{https://github.com/david44hello/paper_van_der_waals_finite_range/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 11:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25654638}{doi:10.5281/zenodo.25654638} (latest \href{https://doi.org/10.5281/zenodo.25654637}{25654637}) \textperiodcentered{} \href{https://github.com/david44hello/paper_van_der_waals_finite_range/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}
+
+\subsection{The model}
+Let $d\ge2$. A configuration $X$ is a locally finite set of points in $\R^d$ with mutual Euclidean distances of at least $1$. The particles have the energy
+\begin{equation}\label{eq:H}
+ H(X)=\sum_{\{x,y\}\subset X}\bigl[\varphi(x-y)-\gamma^dJ(\gamma(x-y))\bigr].
+\end{equation}
+Here $\varphi$ is the \emph{short force}: an even function that is $+\infty$ for $|x|<1$, bounded and Borel measurable for $|x|\ge1$, and zero for $|x|\ge r_\varphi$, where $r_\varphi\ge1$. The first example is $\varphi=0$ for $|x|\ge1$, the \emph{hard spheres}. $J\ge0$ is even, bounded, Borel measurable, continuous almost everywhere, and zero outside of $[-1,1]^d$, with $\alpha=\int J>0$. The \emph{square well} $J=\text{const}$ on a ball is allowed. The number $\gamma>0$ is small. So the attraction is weak and has the long but finite range $1/\gamma$. The temperature is contained in $\varphi$ and $J$: all energies are divided by $T$. For hard spheres the temperature appears only in $\alpha$, which is proportional to $1/T$.
+
+Let $p_\gamma(\mu)$ be the pressure (divided by $T$) at the chemical potential $\mu$, and $f_\gamma(\rho)$ the free energy per volume at the density $\rho$. The function $f_\gamma$ is convex and lower semicontinuous, and $p_\gamma$ and $f_\gamma$ are the Legendre transforms of each other. Let $a(\rho)$ be the free energy per volume of the particles with $J=0$. It is a convex and lower semicontinuous function on $[0,\rho_{\rm cp}]$, where $\rho_{\rm cp}$ is the density of the closest packing, and the value $+\infty$ is allowed at $\rho_{\rm cp}$. In the theory of van der Waals and Maxwell the pressure is
+\[
+ p_{\rm vdW}(\mu)=\max_\rho\bigl[\mu\rho+\tfrac\alpha2\rho^2-a(\rho)\bigr].
+\]
+Lebowitz and Penrose \cite{LebowitzPenrose} proved $p_\gamma\to p_{\rm vdW}$ for $\gamma\to0$. Lemma~\ref{lem:LP} contains the argument for our assumptions. If $a(\rho)-\frac\alpha2\rho^2$ is not convex, then $p_{\rm vdW}$ has a kink at some $\mu_*$, that is, a point at which it is not differentiable: the maximum is attained at more than one density. We put
+\begin{equation}\label{eq:W}
+ W(\rho)=a(\rho)-\tfrac\alpha2\rho^2-\mu_*\rho+p_*\ \ge0,\qquad p_*=p_{\rm vdW}(\mu_*),
+\end{equation}
+and let $\rho_1<\rho_2$ be the smallest and the largest zero of $W$. We say that the kink is \emph{nondegenerate} if there is $c_W>0$ with
+\begin{equation}\label{eq:N}
+ W(\rho)\ \ge\ c_W\min_{i=1,2}|\rho-\rho_i|^2\qquad\text{for all }\rho .
+\end{equation}
+
+An \emph{equilibrium state} is a translation invariant probability measure on the configurations that minimizes $e-\mu\rho-s$, where $e$, $\rho$ and $s$ are the energy, the number of particles and the entropy per volume, see Section~\ref{sec:states}. By Georgii \cite[Theorem 3.4]{Georgii95} (there the particles also have momenta, but the result is also true without them, see the introduction there) these are the translation invariant Gibbs measures. An equilibrium state is \emph{ergodic} if it is ergodic under all translations of $\R^d$.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge2$ and let $p_{\rm vdW}$ have a nondegenerate kink at $\mu_*$. For each $\varepsilon>0$ there are $\gamma_0,\tau_0>0$ such that for every fixed $0<\gamma\le\gamma_0$ the following holds.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item If $|\mu-\mu_*|\le\tau_0$, then each ergodic equilibrium state has a density within $\varepsilon$ of $\rho_1$ or within $\varepsilon$ of $\rho_2$.
+\item There is $\mu_\gamma\in[\mu_*-\tau_0,\mu_*+\tau_0]$ at which $p_\gamma$ has a kink. The left derivative is within $\varepsilon$ of $\rho_1$ and the right derivative within $\varepsilon$ of $\rho_2$. There are at least two ergodic equilibrium states at $\mu_\gamma$, a thin one and a dense one, whose densities are these two derivatives. The free energy $f_\gamma$ is affine on $[\rho_1+\varepsilon,\rho_2-\varepsilon]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:almost}
+Fix $\varphi$ and a function $J_0$ that satisfies the assumptions on $J$ and has $\int J_0=1$, and let $J=\alpha J_0$. Let $\alpha_c$ be the infimum of all $\alpha$ for which $a(\rho)-\frac\alpha2\rho^2$ is not convex. Then for almost every $\alpha>\alpha_c$ all kinks of $p_{\rm vdW}$ are nondegenerate, and there is at least one. For each density $\hat\rho\in(0,\rho_{\rm cp})$ and all large enough $\alpha$ there is a kink with $\rho_1<\hat\rho<\rho_2$.
+\end{theorem}
+Theorem~\ref{thm:main} applies to each of these nondegenerate kinks. For hard spheres $\alpha$ is proportional to $1/T$. \emph{So at almost every temperature at which the theory of van der Waals and Maxwell has a jump of the density, hard spheres with an attractive well have one, too, if the well is wide and shallow enough.} The exceptional temperatures contain for example those at which the maximum in $p_{\rm vdW}$ is attained at three densities. The range $1/\gamma$ that is needed depends on the temperature, and the depth of the well is of the order $\gamma^d$. But one range is enough for most temperatures of a bounded interval:
+
+\begin{theorem}[One force, many temperatures]\label{thm:oneforce}
+Let $\varphi$, $J_0$ and $\alpha_c$ be as in Theorem~\ref{thm:almost}, and let $\alpha_c<\alpha_a<\alpha_b$. For all $\varepsilon,\eta>0$ there are $\gamma_0>0$ and a finite union $\mathcal T\subset[\alpha_a,\alpha_b]$ of intervals, such that $[\alpha_a,\alpha_b]\setminus\mathcal T$ has a measure of at most $\eta$, with the following property. For all fixed $0<\gamma\le\gamma_0$ and all $\alpha\in\mathcal T$ the pressure $p_\gamma$ for $J=\alpha J_0$ has a kink at which the left derivative is within $\varepsilon$ of $\rho_1$ and the right derivative within $\varepsilon$ of $\rho_2$, where $\rho_1<\rho_2$ are the densities of a kink of $p_{\rm vdW}$ for the same $\alpha$.
+\end{theorem}
+For hard spheres this is a theorem about one fixed pair force, the hard core together with the attraction $-\gamma^dJ_0(\gamma(x-y))$, at the temperatures $T=1/\alpha$. \emph{So one and the same force of finite range has a transition with a jump of the density at all temperatures of a given closed and bounded interval in $(0,1/\alpha_c)$, except for a set of temperatures of small measure.} (Here $1/\alpha_c=\infty$ if $\alpha_c=0$.) The range depends on the interval and on the measure of this set.
+
+At the kink a thin and a dense phase coexist. In the theory of van der Waals they are the gas and the liquid. We prove nothing about their structure, and the dense phase may be a crystal. By the last statement of Theorem~\ref{thm:almost} there is a kink of $p_{\rm vdW}$ for which the density $\rho_1$ of the thin phase is as small as we like, if the temperature is low. If the hard spheres alone have a transition with a jump of the density, as one expects in three dimensions, then $a$ is affine between two densities. In this case $\alpha_c=0$, and for each $\alpha>0$ there is a kink whose interval $(\rho_1,\rho_2)$ contains the interval between these two densities. So for small $\alpha$ the transition that Theorem~\ref{thm:main} gives may be the freezing of the hard spheres.
+
+\subsection{What was known}
+Kac, Uhlenbeck and Hemmer \cite{KUH} solved the case $d=1$ with an exponential attraction in the limit $\gamma\to0$. For fixed $\gamma>0$ this model has no transition. For identical particles in one dimension Johansson proved a separation of phases at low temperature, for hard rods with an attraction that decays like $r^{-s}$, $1<s\le2$ \cite{JohanssonRods}, and for a gas with a soft repulsion \cite{Johansson}. These forces have an infinite range. For a hard core, Israel \cite{Israel} proved by convexity that there are a spherically symmetric pair force and a chemical potential with two equilibrium states of different densities. The proof shows that such a force exists, but it does not name one and gives no bound for its range. In 1998 Lebowitz, Mazel and Presutti \cite{LMP98} called it ``an outstanding problem'' to derive a transition between liquid and vapor for particles with any kind of reasonable potential, for example a hard core with an attractive square well. They proved it \cite{LMP99}, in an interval of temperatures below the critical one, for a model with an attraction of pairs and a repulsion of groups of four particles. There the reference system is the ideal gas, and the pure phases can be treated by expansions. Pulvirenti and Tsagkarogiannis \cite{PulvirentiTsagkarogiannis} added a small hard core to this model. For systems with several kinds of particles, or with special symmetries, transitions have been known since the model of Widom and Rowlinson \cite{WidomRowlinson} and the proof of Ruelle \cite{Ruelle71}. For identical hard tiles of a special shape in the plane, Bowen, Lyons, Radin and Winkler \cite{BLRW,BLRWpackings} proved a transition between low and high densities. At high density a given point lies with positive probability in an infinite cluster of linked tiles, at low density it does not. This is not a statement about a jump of the density. Dereudre and Renaud-Chan \cite{DereudreRenaudChan} proved a kink of the pressure at low temperature for an energy that depends on the volume, the surface and, in two dimensions, the Euler characteristic of the union of balls around the particles, so for forces between many particles. In three dimensions there are radial pair potentials of infinite range, constructed for this purpose, with a transition of first order at one temperature \cite{OpenAIcore,OpenAItail}. The theorems there are about the derivative of the free energy with respect to the temperature at fixed density. The proofs show that at one point the subdifferential of the pressure, as a function of the inverse temperature and the field (the logarithm of the activity, up to a constant factor), contains a ball (formula (6.8) in \cite{OpenAIcore} and (7.19) in \cite{OpenAItail}), and this gives a jump of the density, too. For Ising systems with Kac potentials at fixed $\gamma$ see \cite{CassandroPresutti,BovierZahradnik} and the book \cite{Presutti}. He, Jauslin, Lebowitz and Peled \cite{HJLP} proved the transition for forces that depend on a fixed partition of the space into cubes, with reflection positivity. There the short force acts only between particles in the same cube. The long force is constant on the pairs in the same cube and on the pairs in two cubes with a common face, and it vanishes for all other pairs. For hard disks and hard spheres with a smooth Kac attraction, at \emph{very low temperature}, a preprint contributed by Q.~He \cite{HeLow} states a proof with contours for the coexistence of a very thin phase with a phase that is almost closely packed.
+
+In the proof with contours in \cite{HeLow} the influence of the boundary on the free energy of each phase must be small compared with the cost of the contours. This estimate uses that the two densities are close to zero and to the closest packing. Our proof needs no such estimate, and no other information about the pure phases.
+
+\subsection{The idea of the proof}
+Let $\omega$ be an equilibrium state, and suppose that it consists of large domains of gas and large domains of liquid. The walls between them cost free energy, by the theorem of Lebowitz and Penrose, applied to the walls only. Why can the domains not win this back? In the usual proofs one compares each domain with a pure phase. We compare \emph{the state with itself}. We take independent copies of $\omega$, take only the domains of gas in each of them, and fill the whole space with them: first the gas domains of the first copy, then, in the holes that are left, those of the second copy, and so on. The state that we get has everywhere the free energy density that the gas domains of $\omega$ have, up to the errors at the cuts. The entropy per volume does not drop. For if the domains of all copies are given, then the places that the earlier copies leave free select a part of each new domain that does not depend on the configuration in it, and such a part has at least its share of the entropy. This is Shearer's inequality \cite{Shearer}, and \eqref{eq:shearer} contains its proof in our case. By the variational principle the free energy density of the gas domains is thus at least $-p_\gamma$. The same is true for the liquid domains. So the domains win nothing, only the walls are left, and their price is positive. Hence there are no walls.
+
+There is one complication. Walls that are extremely rare cannot be excluded in this way, since their entropy of position is large. These walls exist, but they enclose only a tiny part of the volume, and we count them as a part of the domain in which they lie. This is the only place where we use $d\ge2$.
+
+\paragraph{Notation.} $|x|$ is the largest absolute value of a coordinate, except in $\varphi$, where it is the Euclidean length. $C$ and $c$ are positive numbers that depend only on $d,\varphi,J,c_W,\rho_1,\rho_2$ and may change from line to line. $\Delta=\rho_2-\rho_1$.
+
+\section{States and entropy}\label{sec:states}
+\paragraph{Entropy.} For a bounded set $\Lambda$ let $\lambda_\Lambda=\sum_NdX/N!$ be the Lebesgue--Poisson measure on the finite configurations in $\Lambda$. For a random configuration $X_\Lambda$ with a law $\nu$ let $S(X_\Lambda)=-\int\log\frac{d\nu}{d\lambda_\Lambda}d\nu$, and $S(X_\Lambda)=-\infty$ if $\nu$ has no density. So $S(X_\Lambda)$ is $|\Lambda|$ minus the relative entropy of $\nu$ with respect to the probability measure $e^{-|\Lambda|}\lambda_\Lambda$, and
+\begin{equation}\label{eq:Smax}
+ S(X_\Lambda)\le|\Lambda| .
+\end{equation}
+For a $\sigma$-field $\mathcal F$ let $S(X_\Lambda|\mathcal F)$ be the entropy of the conditional law, a random variable. If $\mathcal F\subset\mathcal F'$, then $\E[S(X_\Lambda|\mathcal F')|\mathcal F]\le S(X_\Lambda|\mathcal F)$. For disjoint $\Lambda,\Lambda'$ we have the chain rule $\E S(X_{\Lambda\cup\Lambda'}|\mathcal F)=\E S(X_\Lambda|\mathcal F)+\E S(X_{\Lambda'}|\mathcal F,X_\Lambda)$, and the same for discrete variables. If the $\sigma$-fields $\mathcal F_n$ increase to $\mathcal F$, then the mean values of $S(X_\Lambda|\mathcal F_n)$ decrease to the one of $S(X_\Lambda|\mathcal F)$, by the monotone convergence of relative entropies.
+
+\paragraph{Blocks.} Let $\delta=1/q$ with an integer $q$, and $l=\delta/\gamma$. The \emph{block} $b\in\Z^d$ is the cube $Q_b=l(b+[0,1)^d)$, and $X_b=X\cap Q_b$. We consider probability measures $\omega$ on the configurations that are invariant under the shifts in $l\Z^d$, and call them \emph{states}. Let
+\[
+ s(\omega)=\lim_\Lambda\frac{S(X_\Lambda)}{|\Lambda|}=l^{-d}\,\E\,S\bigl(X_0\big|X_{<0}\bigr),
+\]
+where $\Lambda$ runs over large cubes of blocks and $X_{<0}$ is the configuration in the blocks before $0$ in the lexicographic order. The limit is also an infimum. Let $\rho(\omega)$ and $e(\omega)$ be the mean number of particles and the mean energy per volume, and
+\[
+ G_\mu(\omega)=e(\omega)-\mu\rho(\omega)-s(\omega).
+\]
+
+\begin{lemma}\label{lem:var}
+$G_\mu(\omega)\ge-p_\gamma(\mu)$ for each state $\omega$. If there is equality, then $\rho(\omega)$ belongs to the subdifferential of $p_\gamma$ at $\mu$. For each $\mu$ there is a translation invariant state with equality.
+\end{lemma}
+\begin{proof}
+For a large cube $\Lambda$ of blocks Jensen's inequality gives $S(X_\Lambda)-\E[H(X_\Lambda)-\mu N_\Lambda]\le\log\Xi_\Lambda(\mu)$, where $\Xi_\Lambda$ is the grand canonical partition function. Divide by $|\Lambda|$. If there is equality at $\mu$, then $p_\gamma(\mu')\ge-G_{\mu'}(\omega)=p_\gamma(\mu)+(\mu'-\mu)\rho(\omega)$ for all $\mu'$. The existence is due to Georgii \cite[Theorem 2 and Lemma 3.4]{Georgii94}. We recall the reason. Put independent copies of the grand canonical distribution into large cubes that are separated by empty corridors with the width of the range of the interaction, and average over the translations of this pattern. The entropy of an average is at least the mean value of the entropies. So these states have $G_\mu\to-p_\gamma$ when the cubes become large. Because of the hard core $e$ and $\rho$ are mean values of bounded local functions. So $e$ and $\rho$ are bounded, and they are continuous in the topology of local convergence, in which the mean values of all bounded local functions converge. Hence the entropies $s$ of these states are bounded below. For each $c$ the translation invariant states with $s\ge-c$ are compact in this topology, and $s$ is upper semicontinuous \cite{GeorgiiZessin,Georgii94}. So there is a limit point, and it has $G_\mu=-p_\gamma$. (The hard core alone does not make the set of all translation invariant states compact.)
+\end{proof}
+States with $G_\mu(\omega)=-p_\gamma(\mu)$ are called \emph{minimizers}. Almost all ergodic components (for the shifts in $l\Z^d$) of a minimizer are minimizers. For the ergodic averages can be taken over cubes of blocks before $0$, so the ergodic component is almost surely a function of $X_{<0}$. Hence the conditional law of $X_0$, if $X_{<0}$ is given, is the same for $\omega$ and for its component, and $s(\omega)=l^{-d}\E S(X_0|X_{<0})$ is the mean value of $s$ over the components. The same is true for $e$ and $\rho$, and so for $G_\mu$, which is at least $-p_\gamma(\mu)$ for each component.
+
+\paragraph{Coarse densities.} Let $n_b=|X_b|/(l+r_\varphi)^d$. Then $0\le n_b\le\rho_{\rm cp}$, and $\E n_0=\rho(\omega)(1+O(1/l))$. For $k\in\Z^d$ let $j_k=\delta^d\int\!\!\int_{[0,1]^{2d}}J(\delta(k+s-s'))\,ds\,ds'$. So $j_k\ge0$, $j_k=j_{-k}$, $\sum_kj_k=\alpha$, and $j_k=0$ for $|k|>D$, where $D:=q+1$. Let ${\rm osc}_k$ be $\delta^d$ times the oscillation of $J$ on the cube $\delta(k+[-1,1]^d)$, and $\eta(\delta)=\sum_k{\rm osc}_k$. Since $J$ is bounded, continuous almost everywhere and has a bounded support, $\eta(\delta)\to0$ for $\delta\to0$. For the interaction between two blocks we have
+\begin{equation}\label{eq:block}
+ \Bigl|\sum_{x\in X_b,\,y\in X_{b'},\,x\ne y}\gamma^dJ(\gamma(x-y))-l^dj_{b-b'}n_bn_{b'}\Bigr|\ \le\ C\,l^d\bigl({\rm osc}_{b-b'}+j_{b-b'}l^{-1}+\gamma^d1_{b=b'}\bigr).
+\end{equation}
+The energy of $\varphi$ between two neighboring blocks is at most $Cl^{d-1}$ in absolute value, and it is zero between other blocks if $l\ge r_\varphi$. We always assume $|\tau|\le1$ for the number $\tau$ below and $l\ge\max(2,r_\varphi)$. Let
+\[
+ m_b=\frac1\alpha\sum_kj_kn_{b+k},\qquad w_b=W(n_b)+\frac14\sum_kj_k(n_b-n_{b+k})^2\ \ge\ w_b':=W(n_b)+\frac\alpha4(n_b-m_b)^2 .
+\]
+In the following $\epsilon_1=\epsilon_1(\tau,\delta,\gamma)$ stands for $C\bigl(|\tau|+\eta(\delta)+l^{-1}+\gamma^d+l^{-d}\log l\bigr)$ plus a function of $l$ that tends to zero for $l\to\infty$. It is as small as we like if first $\tau$ and $\delta$ and then $\gamma$ are small.
+
+\begin{lemma}[Lebowitz and Penrose]\label{lem:LP}
+Let $\mu=\mu_*+\tau$.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item For each $\sigma$-field $\mathcal F$ and each block, if $\Phi(X_b)$ is the energy of $\varphi$ in $X_b$,
+\[
+ S(X_b|\mathcal F)-\E[\Phi(X_b)|\mathcal F]\ \le\ -(l+r_\varphi)^d\,\E[a(n_b)|\mathcal F]+C\log l .
+\]
+\item $G_\mu(\omega)\ge-p_*+\E w_0-\epsilon_1$ for each state $\omega$, and $|p_\gamma(\mu)-p_*|\le\epsilon_1$. For general $\mu$ in a bounded interval $|p_\gamma(\mu)-p_{\rm vdW}(\mu)|\le\epsilon_1(0,\delta,\gamma)$, where $C$ and the function of $l$ may depend on the interval.
+\item For each minimizer $\E w_0\le2\epsilon_1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $Z_l(N)=\int_{Q_0^N}e^{-\Phi}dX/N!$ be the canonical partition function in a block. Cubes with side $l$ in the middle of disjoint cubes with side $l+r_\varphi$ do not interact, so $-\log Z_l(N)\ge(l+r_\varphi)^da\bigl(N/(l+r_\varphi)^d\bigr)$. For a law $\nu$ of $X_b$ the entropy minus the mean value of $\Phi$ is at most the entropy of the number of particles plus the mean value of $\log Z_l(N)$. Since $a$ is bounded below, we have $(l+r_\varphi)^da(n)\ge l^da(n)-Cl^{d-1}$ for all $n$, and below we use (a) in this form.
+
+(b) $s(\omega)\le l^{-d}S(X_0)$. By (a), \eqref{eq:block} and the translation invariance
+\[
+ G_\mu(\omega)\ge\E\Bigl[a(n_0)-\mu n_0-\tfrac12\sum_kj_kn_0n_k\Bigr]-\epsilon_1=\E\Bigl[a(n_0)-\mu n_0-\tfrac\alpha2n_0^2+\tfrac14\sum_kj_k(n_0-n_k)^2\Bigr]-\epsilon_1 ,
+\]
+and $a(n)-\mu n-\frac\alpha2n^2=-p_*+W(n)-\tau n$. For the lower bound of $p_\gamma$ take the state with independent blocks: $\lfloor\rho_1l^d\rfloor$ particles in the canonical ensemble in the middle of each block, at the distance $\frac12r_\varphi$ from its boundary. (This is possible for large $l$. For bounded $l$ there is nothing to show, since $p_\gamma(\mu)$ is bounded uniformly in $\gamma$ and $\epsilon_1$ contains a function of $l$.) By \eqref{eq:block} and the convergence of the canonical free energy per volume near the density $\rho_1$, its $G_\mu$ is $-p_*-\tau\rho_1$ up to $\epsilon_1$. (The function of $l$ in $\epsilon_1$ contains the error of this convergence.) We use $\rho_1<\rho_{\rm cp}$. The case of a general $\mu$ is the same with a maximizer of $p_{\rm vdW}(\mu)$, or with a density slightly below it if it is $\rho_{\rm cp}$, since $a$ is continuous there from the left where it is finite. The bound is uniform in $\mu$: all slopes of the convex functions $p_\gamma$ and $p_{\rm vdW}$ lie in $[0,\rho_{\rm cp}]$, so it is enough to have it on a finite set of values $\mu$, which becomes dense slowly for $l\to\infty$. (c) follows from (b).
+\end{proof}
+
+\section{Walls}
+\subsection{Good and bad blocks}
+Let $\varpi(t)=\sup_{|y|\le t}\int|J(x)-J(x-y)|dx$, which tends to zero for $t\to0$. Then $|m_b-m_{b'}|\le C_1\varpi(\delta|b-b'|)$. Let $0<\zeta\le\frac\Delta8$, and let $t_0=t_0(\zeta)\le1$ be such that $C_1\varpi(t_0)\le\frac\zeta4$. We assume $\delta\le t_0$. The block $b$ is \emph{$i$-good} if $|m_b-\rho_i|\le\zeta$, for $i=1,2$, and \emph{bad} if it is neither $1$-good nor $2$-good. Two blocks $b,b'$ with $|b-b'|\le1$ are not good of different types.
+
+\begin{lemma}\label{lem:bad}
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item If $b$ is $i$-good, then $(n_b-\rho_i)^2\le C_2w_b'$, where $C_2$ does not depend on $\zeta$.
+\item There is $c_1(\zeta)>0$, independent of $\delta$ and $\gamma$, such that $\sum_{|b'-b|\le q}w'_{b'}\ge c_1(\zeta)\,\delta^{-d}$ for each bad block $b$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If $n_b$ is not farther from $\rho_i$ than from the other density, use \eqref{eq:N}. Otherwise $|n_b-\rho_i|\ge\frac\Delta2$, so $|n_b-m_b|\ge\frac\Delta2-\zeta\ge\frac{3\Delta}8$, and $w_b'\ge c$. (b) Call $b'$ \emph{wrong} if $n_{b'}$ has a distance of more than $\frac\zeta4$ from both $\rho_1$ and $\rho_2$, or if $|n_{b'}-m_{b'}|>\frac\zeta4$. Then $w'_{b'}\ge c\zeta^2$. If there is a block $b'$ with $|b'-b|\le t_0q$ that is not wrong, then $m_b$ is within $\frac\zeta4$ of $m_{b'}$, this is within $\frac\zeta4$ of $n_{b'}$, and this within $\frac\zeta4$ of $\rho_1$ or $\rho_2$. So $b$ is good. Hence for a bad block $b$ all of the at least $(t_0q)^d$ blocks with $|b'-b|\le t_0q$ are wrong.
+\end{proof}
+
+Let $M\ge4$ be an integer and $R=(M+2)D$. The \emph{label} $\mathsf t_b$ is $i$ if all blocks $b'$ with $|b'-b|\le R$ are $i$-good, and $0$ if there is a bad block among them. There is no other case, since neighboring good blocks have the same type. We call $b$ and $b'$ neighbors if $|b-b'|=1$, and \emph{connected} refers to these neighbors. The connected components of $\{b:\mathsf t_b=0\}$ are the \emph{walls}. Neighbors with labels that are not $0$ have the same label. If $b$ is bad, then all blocks at distance at most $R$ from $b$ belong to the same wall.
+
+\subsection{Visible walls}
+Let $\omega$ be a state. For a finite wall $\mathsf w$ let its \emph{hull} $\hat{\mathsf w}$ be the union of $\mathsf w$ and of all finite connected components of $\Z^d\setminus\mathsf w$. Since $d\ge2$, there is exactly one infinite component, which is $\Z^d\setminus\hat{\mathsf w}$. The hull lies in a cube with side $|\mathsf w|$. Two hulls are disjoint, or one contains the other.
+
+\begin{lemma}\label{lem:hull}
+All blocks outside of $\hat{\mathsf w}$ that are neighbors of a block in $\hat{\mathsf w}$ have the same label, and it is not $0$. They are neighbors of $\mathsf w$ and lie in no hull that is disjoint from $\hat{\mathsf w}$.
+\end{lemma}
+\begin{proof}
+Let $b\notin\hat{\mathsf w}$ be a neighbor of $b'\in\hat{\mathsf w}$. If $b'\notin\mathsf w$, then $b$ would belong to the component of $b'$. So $b'\in\mathsf w$, and $\mathsf t_b\ne0$, since otherwise $b\in\mathsf w$. If $b$ belongs to the hull of another wall $\mathsf w'$, then not to $\mathsf w'$, but to a finite component of its complement. This component also contains $\mathsf w$, so the hulls are not disjoint.
+
+Let $K_1$ be the union of the closed cubes $\overline Q_b$, $b\in\hat{\mathsf w}$, and $K_2$ the same for $b\notin\hat{\mathsf w}$. Both sets are closed and connected, since neighbors are blocks whose closed cubes meet, and their union is $\R^d$. The space $\R^d$ is unicoherent \cite{Kuratowski}: so $K_1\cap K_2$ is connected. All cubes of $K_2$ that contain a given point of $K_1\cap K_2$ are neighbors of each other with labels that are not zero, so they have the same label. This gives a function on $K_1\cap K_2$ with the values $1,2$, and both of its level sets are closed. So it is constant.
+\end{proof}
+
+The \emph{shape} of a finite wall is the wall up to translations. For a set $\mathcal S$ of shapes, a wall is \emph{hidden by $\mathcal S$} if it is contained in the hull of a finite wall with a shape in $\mathcal S$. Let $\pi_{\mathcal S}(\mathsf s)$ be the mean number per block of the walls with the shape $\mathsf s$ that are not hidden by $\mathcal S$. Let $\kappa>0$ be a number that we choose in \eqref{eq:kappa}. We begin with $\mathcal S=\emptyset$ and enumerate all shapes. As long as there is a shape $\mathsf s\notin\mathcal S$ with
+\begin{equation}\label{eq:rarewall}
+ \pi_{\mathcal S}(\mathsf s)<e^{-\kappa l^d|\mathsf s|},
+\end{equation}
+we add the first one of them to $\mathcal S$. Let $\mathcal S_\infty$ be the union of these sets. Each shape $\mathsf s\notin\mathcal S_\infty$ satisfies $\pi_{\mathcal S_\infty}(\mathsf s)\ge e^{-\kappa l^d|\mathsf s|}$. For $\pi_{\mathcal S}(\mathsf s)$ decreases if $\mathcal S$ grows. So if \eqref{eq:rarewall} were true for $\mathsf s$ at one step, it would be true at all later steps, and $\mathsf s$ would be added, since only finitely many shapes come before it. Hence $\pi_{\mathcal S}(\mathsf s)\ge e^{-\kappa l^d|\mathsf s|}$ for all sets $\mathcal S$ of the construction. These sets increase, and a wall is hidden by $\mathcal S_\infty$ if and only if it is hidden by one of them. So $\pi_{\mathcal S}(\mathsf s)$ tends to $\pi_{\mathcal S_\infty}(\mathsf s)$, and the inequality holds for $\mathcal S_\infty$, too. We call the walls that are not hidden by $\mathcal S_\infty$ \emph{visible}, also the infinite ones. Let $\Gamma$ be the union of the visible walls and $\mathcal H$ the union of the hulls of the finite walls with shapes in $\mathcal S_\infty$.
+
+There are at most $C_0^n$ shapes with $n$ blocks, where $C_0$ depends only on $d$. From now on we assume that $l$ is so large that $C_0e^{-\kappa l^d}\le\frac12$. The number $\kappa$ in \eqref{eq:kappa} does not depend on $\delta$ and $\gamma$. So this only means that $\gamma$ is small enough for given $\delta$.
+\begin{lemma}\label{lem:hidden}
+$\P(0\in\mathcal H)\le\sum_{n\ge1}C_0^nn^de^{-\kappa l^dn}<\infty$. Almost surely each block lies in the hulls of only finitely many walls that were not yet hidden when their shape was added to $\mathcal S$, and $\mathcal H$ is the union of these hulls.
+\end{lemma}
+\begin{proof}
+If a wall with a shape in $\mathcal S_\infty$ was already hidden when its shape was added, then it lies in the hull of a wall whose shape was added earlier. After finitely many steps one comes to a wall that was not hidden when its shape was added. The mean number of these walls with $0$ in their hull is at most $\sum_{\mathsf s}|\hat{\mathsf s}|\,e^{-\kappa l^d|\mathsf s|}$. There are at most $C_0^n$ shapes with $n$ blocks, and $|\hat{\mathsf s}|\le n^d$. A sum with a finite mean value is almost surely finite.
+\end{proof}
+
+\begin{lemma}[Domains]\label{lem:domains}
+Almost surely the following holds.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item $\Gamma\cap\mathcal H=\emptyset$. Each connected component $\mathsf D$ of $\Z^d\setminus\Gamma$ has a \emph{type} $i\in\{1,2\}$: all blocks in $\mathsf D\setminus\mathcal H$ have the label $i$, and this set is not empty. A block in $\mathsf D$ that is a neighbor of a block in $\Gamma$ is not in $\mathcal H$.
+\item Let $A_i$ be the union of the components of the type $i$. The distance of $A_1$ and $A_2$ is larger than $2R$.
+\item For $b\in\Gamma$ let $\mathsf d(b)$ be the distance of $b$ from $\Z^d\setminus\Gamma$. If $\mathsf d(b)\le R$, then there is a unique $i=i(b)$ such that $A_i$ contains a block at distance at most $R$ from $b$, and $b$ is $i$-good. So $\mathsf d(b)>R$ for each bad block in $\Gamma$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If a visible wall met a hull in $\mathcal H$ without being contained in it, then it would meet the wall of this hull, and so be equal to it. So $\Gamma\cap\mathcal H=\emptyset$. By Lemma~\ref{lem:hidden} $\mathcal H$ is the disjoint union of maximal hulls. The blocks outside of $\Gamma\cup\mathcal H$ have labels that are not $0$. By Lemma~\ref{lem:hull} the neighbors of a maximal hull $\hat{\mathsf w}$ that are not in it are not in $\Gamma\cup\mathcal H$ and have all the same label. So a path in $\mathsf D$ has the same label before it enters $\hat{\mathsf w}$ and after it leaves it, and neighbors outside of $\Gamma\cup\mathcal H$ have the same label. So all blocks in $\mathsf D\setminus\mathcal H$ have the same label. This set is not empty: if $\mathsf D$ contains a block of a maximal hull, then it contains the whole hull, which is connected and does not meet $\Gamma$, and also the neighbors of the hull, which are not in $\Gamma\cup\mathcal H$. The last claim follows since the neighbors of maximal hulls are not in $\Gamma$.
+
+(b) Consider a shortest path from $b\in A_1$ to $b'\in A_2$. It contains blocks $b_1\in A_1$ and $b_2\in A_2$ such that all blocks between them are in $\Gamma$, and there is at least one. By (a) $\mathsf t_{b_1}=1$ and $\mathsf t_{b_2}=2$. So all blocks at distance at most $R$ from $b_1$ are $1$-good, and those from $b_2$ are $2$-good. Hence $|b_1-b_2|>2R$.
+
+(c) Let $b_1\notin\Gamma$ be a block at the distance $\mathsf d(b)$ from $b$. On a shortest path from $b$ to $b_1$ it is the first block that is not in $\Gamma$. By (a) $\mathsf t_{b_1}\in\{1,2\}$, so $b$ is good of this type. The type is unique by (b).
+\end{proof}
+For $b\in A_i$ we put $\mathsf d(b)=0$ and $i(b)=i$. For each $b$ with $\mathsf d(b)\le R$ let $v_b=n_b-\rho_{i(b)}$, and let $v_b=0$ if $\mathsf d(b)>R$. (If $\Gamma=\Z^d$, then $\mathsf d(b)=\infty$ for all $b$.)
+
+\subsection{Where to cut}
+For a visible wall $\mathsf w$ and $1\le j\le M+1$ let $L_j(\mathsf w)=\{b\in\mathsf w:(j-1)D<\mathsf d(b)\le jD\}$. In these \emph{layers} all blocks are good.
+\begin{lemma}[Price of a wall]\label{lem:price}
+There is $c_3>0$, which depends only on $\zeta$ and $M$ and the numbers in the notation $c$, with $c_3\ge c_1(\zeta)(CM)^{-d}$, such that for each finite visible wall
+\[
+ \sum_{b\in\mathsf w:\,\mathsf d(b)>(M+1)D}w_b'\ \ge\ c_3|\mathsf w| .
+\]
+For the infinite walls we have $\E[w'_0;0\in\Gamma_\infty,\mathsf d(0)>(M+1)D]\ge c_3\P(0\in\Gamma_\infty)$, where $\Gamma_\infty$ is their union.
+\end{lemma}
+\begin{proof}
+For $b\in\mathsf w$ there is a bad block $b_*$ with $|b-b_*|\le R$, and $b_*\in\mathsf w$. The blocks $b'$ with $|b'-b_*|\le q$ belong to $\mathsf w$ and have $\mathsf d(b')>R-q\ge(M+1)D$. So by Lemma~\ref{lem:bad} the sum of $w'_{b'}$ over all $b'\in\mathsf w$ with $|b'-b|\le R+q$ and $\mathsf d(b')>(M+1)D$ is at least $c_1(\zeta)\delta^{-d}$. Sum over $b\in\mathsf w$. Each $b'$ is counted at most $(2R+2q+1)^d\le(CM/\delta)^d$ times. For the infinite walls take the mean value and use the translation invariance.
+\end{proof}
+
+\begin{lemma}[A cheap cut]\label{lem:cut}
+Let $C_2$ be the number in Lemma~\ref{lem:bad}. There is $M=M(\zeta)$ such that for each finite visible wall there is $j=j(\mathsf w)\in\{2,\dots,M-1\}$ with
+\begin{equation}\label{eq:cut}
+ \alpha\sum_{b\in L_j(\mathsf w)\cup L_{j+1}(\mathsf w)}v_b^2\ \le\ \frac14\sum_{b\in\mathsf w:\,\mathsf d(b)>(j+1)D}w_b' .
+\end{equation}
+For the infinite walls there is one number $j_\infty$ such that the same holds for the mean values, with the indicator functions of $0\in L_j(\Gamma_\infty)\cup L_{j+1}(\Gamma_\infty)$ and of $0\in\Gamma_\infty,\mathsf d(0)>(j+1)D$.
+\end{lemma}
+\begin{proof}
+Let $V_i=\sum_{b\in L_i(\mathsf w)}v_b^2$. By Lemmas~\ref{lem:bad} and \ref{lem:price} the right side of \eqref{eq:cut} is at least $\frac18\bigl(C_2^{-1}\sum_{i=j+2}^{M+1}V_i+c_3|\mathsf w|\bigr)$. Let $U_j=\sum_{i=j}^{M+1}V_i+C_2c_3|\mathsf w|$. If \eqref{eq:cut} is false for each $j$, then $V_j+V_{j+1}>\frac1{8\alpha C_2}U_{j+2}$, so $U_j\ge(1+\frac1{8\alpha C_2})U_{j+2}$ for $2\le j\le M-1$, and
+\[
+ \bigl(1+\tfrac1{8\alpha C_2}\bigr)^{\frac{M-3}2}\,C_2c_3\,|\mathsf w|\ \le\ U_2\ \le\ (C+C_2c_3)\,|\mathsf w| .
+\]
+Since $c_3\ge c_1(\zeta)(CM)^{-d}$, this is false for large $M$. The proof for the mean values is the same.
+\end{proof}
+From now on $\zeta=\frac\Delta8$ and $M$ are fixed, and $c_3$ is a number of the type $c$. Let $j(\mathsf w)$ be the smallest number in $\{2,\dots,M-1\}$ with \eqref{eq:cut}. The numbers $\tau$, $\delta$ and $\gamma$ are still free. We choose
+\begin{equation}\label{eq:kappa}
+ \kappa=\tfrac{c_3}{16} .
+\end{equation}
+
+The \emph{partition} $\Pi$ of $\Z^d$ consists of the sets
+\[
+ \hat A_i=A_i\cup\bigcup_{\mathsf w}\{b\in\mathsf w:\ \mathsf d(b)\le j(\mathsf w)D,\ i(b)=i\}\quad(i=1,2),\qquad\hat A_0=\bigcup_{\mathsf w}\{b\in\mathsf w:\ \mathsf d(b)>j(\mathsf w)D\},
+\]
+where $\mathsf w$ runs over the visible walls, and $j(\mathsf w)=j_\infty$ for the infinite ones. We put $\theta_i=\P(0\in\hat A_i)$ and $\bar\sigma=\P(0\in\Gamma)$. So $\theta_0\le\bar\sigma$ and $\theta_0+\theta_1+\theta_2=1$.
+
+\begin{lemma}\label{lem:geom}
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item The distance of $\hat A_1$ and $\hat A_2$ is larger than $D$.
+\item If $b\in\hat A_i$, $i\in\{1,2\}$, $b'\notin\hat A_i$ and $|b-b'|\le D$, then there is a visible wall $\mathsf w$ with $b\in L_j(\mathsf w)$, $b'\in L_{j+1}(\mathsf w)$, $j=j(\mathsf w)$, and $i(b')=i$. In particular $b,b'\in\Gamma$ and $b'\in\hat A_0$.
+\item $\E[v_0^2;0\in\hat A_i]\le\epsilon_2:=C\E w_0+C\,\P(0\in\mathcal H)$ for $i=1,2$, and $c_3\bar\sigma\le\E w_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) follows from Lemma~\ref{lem:domains} (b), since each block of $\hat A_i$ has a distance of at most $(M-1)D$ from $A_i$ and $R=(M+2)D$. (b) By (a) $b'\in\hat A_0$. So $b'\in\mathsf w$ and $\mathsf d(b')>jD\ge2D$ for a visible wall $\mathsf w$. A shortest path from $b'$ to $b$ stays in $\Gamma$, so $b\in\mathsf w$. Since $b\in\hat A_i$, $\mathsf d(b)\le jD$. The numbers $\mathsf d(b)$ and $\mathsf d(b')$ differ by at most $D$. The block of $A_i$ that is nearest to $b$ has at most the distance $(j+1)D\le R$ from $b'$. (c) All blocks in $\hat A_i\setminus\mathcal H$ are $i$-good. Use Lemma~\ref{lem:bad} there, and $|v_0|\le C$ on $\mathcal H$. The second claim follows from Lemma~\ref{lem:price}.
+\end{proof}
+
+\begin{lemma}[Entropy of the partition]\label{lem:entropy}
+Let $h(\Pi)=\lim_\Lambda|\Lambda|^{-1}l^d\,S(\Pi\cap\Lambda)$ be the entropy of the partition per block. Then $h(\Pi)\le(\kappa l^d+C)\,\bar\sigma$.
+\end{lemma}
+\begin{proof}
+Let $B$ be a large cube of $k^d$ blocks. If $\Gamma\cap B$ is given, then $\Pi\cap B$ is determined by the values of $\Pi$ on $\Gamma\cap B$, by the types of the blocks in $B\setminus\Gamma$ that are neighbors of $\Gamma\cap B$, and, if $\Gamma\cap B=\emptyset$, by one more bit. These are at most $2C^{|\Gamma\cap B|}$ possibilities. The set $\Gamma\cap B$ consists of the visible walls in $B$ and of the parts of those visible walls that meet $B$ and its complement. The connected components of these parts contain a block at the boundary of $B$. So for a given size $n$ of their union there are at most $2^{Ck^{d-1}}C^n$ possibilities. Let $\xi_b$ be the shape of the visible finite wall whose first block is $b$, and $\xi_b=\emptyset$ if there is none. The $\xi_b$ with $b\in B$ determine all visible walls that are contained in $B$. The entropy of $\xi_b$ is at most $\sum_{\mathsf s}\pi(\mathsf s)(1+\log\frac1{\pi(\mathsf s)})$ with $\pi=\pi_{\mathcal S_\infty}$, where $\mathsf s$ runs over the shapes with $\pi(\mathsf s)>0$, and $\log\frac1{\pi(\mathsf s)}\le\kappa l^d|\mathsf s|$. Since $\sum_{\mathsf s}\pi(\mathsf s)|\mathsf s|\le\bar\sigma$, the sum of all contributions, divided by $k^d$, is at most $(\kappa l^d+C)\bar\sigma+C\frac{\log k}k$. Let $k\to\infty$.
+\end{proof}
+
+\section{The state is compared with itself}
+Let $\omega$ be a minimizer for $\mu=\mu_*+\tau$. We write $\mathbf K(b,b')$ for the sum on the left side of \eqref{eq:block} and $\Phi(b,b')$ for the energy of $\varphi$ between $X_b$ and $X_{b'}$, for $b\ne b'$, and $\Phi(b,b)=2\Phi(X_b)$. For $i=1,2$ the \emph{free energy of the domains of the type $i$} is $\mathcal G_i=l^{-d}\bigl(\mathcal E_i-\mu\,\E[|X_0|;0\in\hat A_i]-\mathcal S_i\bigr)$ with
+\begin{equation}\label{eq:Ei}
+\begin{aligned}
+ \mathcal E_i&=\frac12\sum_k\E\bigl[\Phi(0,k)-\mathbf K(0,k);\ 0,k\in\hat A_i\bigr]-l^d\sum_kj_k\,\E\bigl[\rho_in_0-\tfrac12\rho_i^2;\ 0\in\hat A_i,\,k\notin\hat A_i\bigr],\\
+ \mathcal S_i&=\E\bigl[S\bigl(X_0\,\big|\,\Pi,\,X_b\ (b<0,\,b\in\hat A_i)\bigr);\ 0\in\hat A_i\bigr].
+\end{aligned}
+\end{equation}
+So the domains see the constant density $\rho_i$ behind the cuts. The numbers $\mathcal S_i$ are at most $l^d$ by \eqref{eq:Smax}, and the proof of the next proposition shows that they are finite. In all sums over $k$ only $|k|\le D$ matters.
+
+\begin{proposition}[Splitting]\label{prop:split}
+\[
+ -p_\gamma(\mu)=G_\mu(\omega)\ \ge\ \mathcal G_1+\mathcal G_2-\theta_0\,p_\gamma(\mu)+\bigl(\tfrac34c_3-\kappa-C\epsilon_1\bigr)\bar\sigma .
+\]
+\end{proposition}
+\begin{proof}
+\emph{Entropy.} In a large cube $\Lambda$ of blocks $S(X_\Lambda)\le S(X_\Lambda,\Pi\cap\Lambda)=S(\Pi\cap\Lambda)+\E S(X_\Lambda|\Pi\cap\Lambda)$. With the chain rule and the martingale theorem $l^ds(\omega)\le h(\Pi)+\E S(X_0|\Pi,X_{<0})$. On $\{0\in\hat A_i\}$ we keep in the condition only $\Pi$ and the blocks in $\hat A_i$. This does not decrease the entropy. So
+\[
+ l^ds(\omega)\le h(\Pi)+\mathcal S_1+\mathcal S_2+\mathcal S_0,\qquad\mathcal S_0=\E\bigl[S(X_0|\Pi);0\in\hat A_0\bigr].
+\]
+
+\emph{Energy.} For two blocks in $\hat A_i$, $i=1,2$, we keep the exact energy. By Lemma~\ref{lem:geom} there are no pairs in $\hat A_1\times\hat A_2$. For $b\in\hat A_i$ and $b'\in\hat A_0$ we use \eqref{eq:block} and the identity
+\[
+ nn'=\bigl(\rho_in-\tfrac12\rho_i^2\bigr)+\bigl(\rho_in'-\tfrac12\rho_i^2\bigr)+(n-\rho_i)(n'-\rho_i).
+\]
+The first term belongs to $\mathcal E_i$. The second one is $\frac12n'^2-\frac12(n'-\rho_i)^2$. For two blocks in $\hat A_0$ write $nn'=\frac12n^2+\frac12n'^2-\frac12(n-n')^2$. All errors from \eqref{eq:block} and from the energy of $\varphi$ between different blocks belong to pairs with at least one block in $\hat A_0\subset\Gamma$. By the translation invariance the energy per volume is at least
+\begin{align*}
+ l^{-d}(\mathcal E_1+\mathcal E_2)&+\E\Bigl[l^{-d}\Phi(X_0)-\tfrac\alpha2n_0^2+\tfrac14\sum_kj_k(n_0-n_k)^21_{k\in\hat A_0}+\tfrac12\sum_kj_kv_0^21_{k\notin\hat A_0};\ 0\in\hat A_0\Bigr]\\
+ &-\E\sum_kj_k\,|v_0v_k|\,1\{0\in\Gamma\setminus\hat A_0,\,k\in\hat A_0\}-C\epsilon_1\bar\sigma .
+\end{align*}
+By Lemma~\ref{lem:geom} (b) in the last sum $0$ and $k$ belong to the layers $L_j$ and $L_{j+1}$ of the same wall, with $j=j(\mathsf w)$. So this sum is at most $\frac\alpha2$ times the mean value of $v_0^2$ on these layers. By Lemma~\ref{lem:cut}, summed over the walls, it is at most $\frac14\E[w'_0;\mathsf B]$, where $\mathsf B$ is the event that $0$ belongs to a visible wall $\mathsf w$ and $\mathsf d(0)>(j(\mathsf w)+1)D$.
+
+\emph{The walls.} On $\mathsf B$ all blocks at distance at most $D$ from $0$ belong to $\hat A_0$. So there the first sum over $k$ is the one in $w_0\ge w_0'$. With Lemma~\ref{lem:LP} (a) for $\mathcal S_0$ and $a(n)-\mu n-\frac\alpha2n^2=-p_*+W(n)-\tau n$ the contribution of $\hat A_0$ to $G_\mu(\omega)$ is at least
+\[
+ -p_*\theta_0-C\epsilon_1\bar\sigma+\tfrac34\E[w_0';\mathsf B]\ \ge\ -p_\gamma(\mu)\,\theta_0-C\epsilon_1\bar\sigma+\tfrac34c_3\bar\sigma .
+\]
+Here we used $|p_\gamma(\mu)-p_*|\le\epsilon_1$, $\theta_0\le\bar\sigma$ and Lemma~\ref{lem:price}. The claim follows with Lemma~\ref{lem:entropy}, where $Cl^{-d}\le\epsilon_1$.
+\end{proof}
+
+\begin{proposition}[Gluing]\label{prop:glue}
+For $i=1,2$, if $\theta_i>0$,
+\[
+ -\theta_i\,p_\gamma(\mu)\ \le\ \mathcal G_i+\frac{C}{\theta_i}\bigl(\epsilon_2^{1/2}+\epsilon_1\bigr)\bar\sigma .
+\]
+\end{proposition}
+\begin{proof}
+Let $i=1$ and write $\theta=\theta_1$, $\rho=\rho_1$. Let $X^1,X^2,\dots$ be independent copies of $\omega$, and $\hat A^1,\hat A^2,\dots$ their sets $\hat A_1$. For $b\in\Z^d$ let $N(b)$ be the smallest $N$ with $b\in\hat A^N$. It is almost surely finite. Let $Y_b=X_b^{N(b)}$. If $b$ and $b'$ are neighbors with $N(b)>N(b')$, take all particles out of $Y_b$ that have a distance of less than $r_\varphi$ from $Q_{b'}$. Since $r_\varphi\ge1$, the result $Y$ is a configuration with the hard core, and its law $\omega^1$ is a state. So $G_\mu(\omega^1)\ge-p_\gamma(\mu)$. We show $\theta\,G_\mu(\omega^1)\le\mathcal G_1+\text{errors}$.
+
+\emph{Probabilities.} For $k\in\Z^d$, $|k|\le D$, let $\sigma_k=\P(0\in\hat A_1,k\notin\hat A_1)=\P(0\notin\hat A_1,k\in\hat A_1)$. By Lemma~\ref{lem:geom} (b) $\sigma_k\le\bar\sigma$. Consider the first copy for which $\hat A^N$ contains at least one of the blocks $0$ and $k$. It contains both of them with the probability $(\theta-\sigma_k)/(\theta+\sigma_k)$, and given this the pair $(X^N_0,X_k^N)$ has the law of $(X_0,X_k)$ under the condition $0,k\in\hat A_1$. If it contains only $0$, then $N(0)\ne N(k)$. In this case $X_0^{N(0)}$ has the law of $X_0$ under the condition $0\in\hat A_1,k\notin\hat A_1$, and $X^{N(k)}_k$ is independent of it and has the law of $X_k$ under the condition $k\in\hat A_1$. If it contains only $k$, exchange $0$ and $k$.
+
+\emph{Particles that are taken out.} A block has a neighbor with another value of $N(\cdot)$ with a probability of at most $C\bar\sigma/\theta$. For each such block we take out at most $Cl^{d-1}$ particles from a region with the volume $Cl^{d-1}$. The energy of $\varphi$ between blocks with different $N(\cdot)$ may be infinite before the particles are taken out. Afterwards it is zero, since the distances are then at least $r_\varphi$. So we leave it out. Apart from it, the removal changes the energy and the number of the particles by at most $Cl^{d-1}$ for each such block. Let $Y'$ be the configuration with the blocks $X_b^{N(b)}$, before the particles are taken out. Let $\Pi^1,\Pi^2,\dots$ be the partitions of the copies and $\mathcal P$ the $\sigma$-field that they generate. The region $\mathsf T$ from which we take the particles is determined by them. So the chain rule and \eqref{eq:Smax} give for each finite union $\Lambda$ of blocks
+\begin{equation}\label{eq:takenout}
+ S(Y_\Lambda)\ \ge\ \E S(Y_\Lambda|\mathcal P)\ \ge\ \E S(Y'_\Lambda|\mathcal P)-\E|\mathsf T\cap\Lambda| .
+\end{equation}
+(The empty configuration in $\mathsf T\cap\Lambda$ has the entropy $0$, since $\lambda_{\mathsf T\cap\Lambda}$ gives it the weight $1$.) We use this lower bound for the entropy of $Y$. For the energy and the number of the particles we compute with $Y'$ and leave out the energy of $\varphi$ between blocks with different $N(\cdot)$. All these errors together are at most $C\bar\sigma/(l\theta)$ in $G_\mu$.
+
+\emph{Entropy.} By the chain rule $\E S(Y'_\Lambda|\mathcal P)$ is at least the sum over $b\in\Lambda$ of the mean values of $S(Y'_b|\mathcal P,Y'_{<b})$. On $\{N(b)=N\}$ the condition contains about $X^N$ only $\Pi^N$ and $X_{b'}^N$ for certain $b'<b$ in $\hat A^N$, and the other copies are independent. So this entropy is at least the conditional mean value of $S(X_b^N|\Pi^N,X_{b'}^N\ (b'<b,b'\in\hat A^N))$. Since the event that $b\notin\hat A^{N'}$ for all $N'<N$ has the probability $(1-\theta)^{N-1}$ and is independent of $X^N$,
+\begin{equation}\label{eq:shearer}
+ l^d\,s(\omega^1)\ \ge\ \sum_{N\ge1}(1-\theta)^{N-1}\mathcal S_1-\frac{Cl^{d-1}\bar\sigma}{\theta}=\frac{\mathcal S_1}\theta-\frac{Cl^{d-1}\bar\sigma}\theta .
+\end{equation}
+
+\emph{Energy.} The law of $Y'_0$ is the one of $X_0$ under the condition $0\in\hat A_1$. So $\mu\,\E|Y'_0|=\mu\theta^{-1}\E[|X_0|;0\in\hat A_1]$. For the pair $0,k$ we compare the energy in $Y'$ with $\theta^{-1}$ times the terms with $k$ and $-k$ in $\mathcal E_1$. Write $\Phi(0,k)-\mathbf K(0,k)=-l^dj_kn_0n_k+\mathbf r_k$, where by \eqref{eq:block} $|\mathbf r_k|\le Cl^d({\rm osc}_k+j_kl^{-1}+l^{-1}1_{|k|=1})$ for $k\ne0$. For $k=0$ both sides are equal. In $n_0n_k=(\rho n_0-\frac12\rho^2)+(\rho n_k-\frac12\rho^2)+v_0v_k$ with $v=n-\rho$ the first two terms contribute to the energy of $Y'$ and to $\theta^{-1}\mathcal E_1$ the same number, namely $-\frac12l^dj_k\cdot2\,\E[\rho n_0-\frac12\rho^2\,|\,0\in\hat A_1]$ for each $k$ in the mean over $k$ and $-k$. The terms $\mathbf r_k$ appear for the pairs in the same copy with the factor $(\theta+\sigma_k)^{-1}$ in place of $\theta^{-1}$, and in addition for the pairs in different copies (there without $\Phi$). So they contribute at most $Cl^d\epsilon_1\bar\sigma/\theta^2$ to the difference. After the sum over $k$ and $-k$ the terms $v_0v_k$ contribute at most
+\begin{align*}
+ \frac{l^d}2\sum_kj_k\Bigl|\Bigl(\frac1{\theta+\sigma_k}-\frac1\theta\Bigr)\E[v_0v_k;0,k\in\hat A_1]+\frac{2}{(\theta+\sigma_k)\theta}\,\E[v_0;0\in\hat A_1,k\notin\hat A_1]\ \E[v_0;0\in\hat A_1]\Bigr| ,
+\end{align*}
+and this is at most $Cl^d\epsilon_2^{1/2}\bar\sigma/\theta^2$ by Lemma~\ref{lem:geom} (c), since $|v|\le C$ and $\sigma_k\le\bar\sigma$. Altogether $G_\mu(\omega^1)\le\theta^{-1}\mathcal G_1+C\theta^{-2}(\epsilon_2^{1/2}+\epsilon_1)\bar\sigma$. Multiply by $\theta$.
+\end{proof}
+
+\section{Proof of the theorems}
+\begin{proposition}\label{prop:gap}
+For each $\varepsilon>0$ there are $\tau_0>0$ and $\gamma_0>0$ such that for $0<\gamma\le\gamma_0$ and $|\mu-\mu_*|\le\tau_0$ no ergodic minimizer has a density in $[\rho_1+\varepsilon,\rho_2-\varepsilon]$. Here ergodic refers to the shifts in $l\Z^d$ for one number $\delta=\delta(\varepsilon)$.
+\end{proposition}
+\begin{proof}
+Let $\omega$ be an ergodic minimizer with such a density. By Lemma~\ref{lem:LP} (c) and Lemma~\ref{lem:hidden} $\E w_0$ and $\epsilon_2$ are as small as we like, if $\tau_0$ and $\delta$ and then $\gamma_0$ are small. By Lemma~\ref{lem:geom} (c) the same is true for $\bar\sigma$. The density is
+\[
+ \rho(\omega)=\theta_1\rho_1+\theta_2\rho_2+O\bigl(\bar\sigma+\epsilon_2^{1/2}+l^{-1}\bigr).
+\]
+So $\theta_1,\theta_2\ge\frac{\varepsilon}{2\Delta}$. We add Proposition~\ref{prop:split} and Proposition~\ref{prop:glue} for $i=1,2$. Since $\theta_0+\theta_1+\theta_2=1$, all terms with $p_\gamma(\mu)$ cancel, and also $\mathcal G_1$ and $\mathcal G_2$. What is left is
+\[
+ 0\ \ge\ \Bigl(\frac34c_3-\frac{c_3}{16}-C\epsilon_1-\frac C\varepsilon\bigl(\epsilon_2^{1/2}+\epsilon_1\bigr)\Bigr)\bar\sigma .
+\]
+For small $\tau_0$, $\delta$ and $\gamma_0$ the bracket is positive. So $\bar\sigma=0$, and almost surely there is no visible wall. Then $\Z^d$ is one domain, and it has one type. The type is invariant under the shifts, so $\theta_1\in\{0,1\}$, and this contradicts $\theta_1,\theta_2>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\varepsilon<\frac\Delta4$. By \eqref{eq:N} the maximizers of $p_{\rm vdW}(\mu)$ tend to $\rho_1$ for $\mu\uparrow\mu_*$ and to $\rho_2$ for $\mu\downarrow\mu_*$. We choose $\tau_0$ as in Proposition~\ref{prop:gap} and such that $p_{\rm vdW}$ is differentiable at $\mu_*\pm\tau_0$ with derivatives within $\frac\varepsilon2$ of $\rho_1$ and of $\rho_2$. By Lemma~\ref{lem:LP} the convex functions $p_\gamma$ converge to $p_{\rm vdW}$, so for small $\gamma$ all elements of the subdifferentials of $p_\gamma$ at $\mu_*-\tau_0$ and $\mu_*+\tau_0$ are within $\varepsilon$ of $\rho_1$ and of $\rho_2$.
+
+(a) Let $\omega$ be an equilibrium state that is ergodic for all translations. Its ergodic components for the shifts in $l\Z^d$ are minimizers, and they have the density of $\omega$, because the density of a configuration in large cubes is invariant under all translations. By Proposition~\ref{prop:gap} it is not in $[\rho_1+\varepsilon,\rho_2-\varepsilon]$. By Lemma~\ref{lem:var} and the monotonicity of the subdifferential it is in $[\rho_1-\varepsilon,\rho_2+\varepsilon]$.
+
+(b) Let $\mu\in[\mu_*-\tau_0,\mu_*+\tau_0]$ be a point at which $p_\gamma$ is differentiable. By Lemma~\ref{lem:var} there is a minimizer, and all of its ergodic components have the density $p'_\gamma(\mu)$. So $p'_\gamma(\mu)\notin[\rho_1+\varepsilon,\rho_2-\varepsilon]$. Since $p_\gamma'$ increases from a value below $\rho_1+\varepsilon$ to a value above $\rho_2-\varepsilon$, it jumps over this interval at some $\mu_\gamma$. The limit points of the equilibrium states at $\mu\uparrow\mu_\gamma$ and at $\mu\downarrow\mu_\gamma$ are equilibrium states at $\mu_\gamma$ and have the two one-sided derivatives as densities. Such limit points exist by the proof of Lemma~\ref{lem:var}, since $s=e-\mu\rho+p_\gamma(\mu)$ is bounded below for the minimizers with $\mu$ in a bounded interval. Decompose such a state into its ergodic components for all translations. Up to null sets, the events that are invariant under all translations are among those that are invariant under the shifts in $l\Z^d$. So the argument after Lemma~\ref{lem:var} applies, and almost all of these components are minimizers. Their densities belong to the subdifferential of $p_\gamma$ at $\mu_\gamma$, and the mean value of the densities is an end point of this interval. So almost all components have this end point as their density, and there are ergodic equilibrium states at $\mu_\gamma$ whose densities are the two one-sided derivatives. The Legendre transform of a function with a kink is affine between the two slopes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:almost}]
+For $\alpha>\alpha_c$ the function $a-\frac\alpha2\rho^2$ is not convex, so there is a kink. A kink is given by a parabola $Q(\rho)=\frac\alpha2\rho^2+\mu_*\rho-p_*\le a(\rho)$ that touches $a$ at $\rho_1<\rho_2$ and at no point outside of $[\rho_1,\rho_2]$. We call $(\rho_1,\rho_2)$ the \emph{gap}. Different gaps for the same $\alpha$ are disjoint, since the difference of two such parabolas is an affine function.
+
+\emph{Gaps grow with $\alpha$.} Let $\alpha<\alpha'$, let $(\rho_1,\rho_2)$ be a gap for $\alpha$, and $\hat\rho$ a point in it. The point $\hat\rho$ lies in a gap $(\rho_1',\rho_2')$ for $\alpha'$ or it is a point at which a parabola $Q'\le a$ with the coefficient $\frac{\alpha'}2$ touches. (Take a supporting line at $\hat\rho$ of the convex envelope of $a-\frac{\alpha'}2\rho^2$, and its smallest and its largest contact point.) In both cases let $Q'$ be the parabola. Then $Q'-Q$ has the leading coefficient $\frac{\alpha'-\alpha}2>0$. It is at most $0$ at $\rho_1$ and $\rho_2$, where $Q=a\ge Q'$. So it is negative in $\hat\rho$, and in the second case $Q'(\hat\rho)=a(\hat\rho)\ge Q(\hat\rho)$ is a contradiction. In the first case $Q'-Q\ge0$ at $\rho_1'$ and $\rho_2'$. So for the zeros $r_1<r_2$ of $Q'-Q$
+\begin{equation}\label{eq:zeros}
+ \rho_1'\le r_1\le\rho_1<\hat\rho<\rho_2\le r_2\le\rho_2' .
+\end{equation}
+
+\emph{Differentiable end points.} For each rational $\hat\rho\in(0,\rho_{\rm cp})$ the set of the $\alpha$ for which $\hat\rho$ lies in a gap is an interval that is not bounded above (it is not empty by the last part of this proof), and the ends $\rho_1(\alpha,\hat\rho)$ and $\rho_2(\alpha,\hat\rho)$ of this gap are monotone functions of $\alpha$. So almost every $\alpha$ is, for all rational $\hat\rho$, not the left end of this interval, and the ends of the gaps that contain a rational $\hat\rho$ are differentiable at $\alpha$. Each gap contains a rational number. Let $\alpha$ be such a point, and $(\rho_1,\rho_2)$ a gap for $\alpha$. There are $L,s_0>0$ such that for all $\alpha'$ with $|\alpha'-\alpha|\le s_0$ the ends of the gap for $\alpha'$ that contains $\hat\rho$ differ by at most $L|\alpha'-\alpha|$ from $\rho_1$ and $\rho_2$.
+
+\emph{The bound \eqref{eq:N}.} Let $\rho=\rho_1-v$ with $v>0$, $s'=\min(\frac v{2L},s_0)$ and $\alpha'=\alpha+s'$. By \eqref{eq:zeros} $r_1\ge\rho_1'\ge\rho_1-\frac v2$ and $r_2\ge\rho_2$, and $a\ge Q'$ gives
+\[
+ W(\rho)=a(\rho)-Q(\rho)\ge(Q'-Q)(\rho)=\frac{s'}2(r_1-\rho)(r_2-\rho)\ge\frac{s'}4\,v\,(\rho_2-\rho_1).
+\]
+Now let $\rho=\rho_1+v$ with $0<v\le\frac12(\rho_2-\rho_1)$, the same $s'$ and $\alpha'=\alpha-s'$. Here \eqref{eq:zeros} holds with exchanged roles: the zeros of $Q-Q'$ satisfy $r_1\le\rho_1'\le\rho_1+\frac v2$ and $r_2\ge\rho_2'\ge\rho_2-\frac v2$. So $r_2-\rho\ge\frac14(\rho_2-\rho_1)$ and
+\[
+ W(\rho)\ge(Q'-Q)(\rho)=\frac{s'}2(\rho-r_1)(r_2-\rho)\ge\frac{s'}{16}\,v\,(\rho_2-\rho_1) .
+\]
+In the same way for $\rho=\rho_2\pm v$. All $v$ are at most $\rho_{\rm cp}$, so $s'\ge v\min(\frac1{2L},\frac{s_0}{\rho_{\rm cp}})$. This proves \eqref{eq:N} with $c_W=\frac1{16}(\rho_2-\rho_1)\min(\frac1{2L},\frac{s_0}{\rho_{\rm cp}})$.
+
+\emph{Large $\alpha$.} Let $0<\hat\rho<\rho'<\rho_{\rm cp}$. If $\hat\rho$ lies in no gap for $\alpha$, then a parabola $Q\le a$ with the leading coefficient $\frac\alpha2$ touches $a$ at $\hat\rho$. With $u=\hat\rho/\rho'$ we have $(1-u)Q(0)+uQ(\rho')=Q(\hat\rho)+\frac\alpha2\hat\rho(\rho'-\hat\rho)$. Since $Q(0)\le a(0)=0$, $Q(\rho')\le a(\rho')<\infty$ and $Q(\hat\rho)=a(\hat\rho)$, it follows that $\frac\alpha2\hat\rho(\rho'-\hat\rho)\le u\,a(\rho')-a(\hat\rho)$. This is false for large $\alpha$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:oneforce}]
+\emph{One kink.} Let $\alpha\in[\alpha_a,\alpha_b]$, let $(\rho_1,\rho_2)$ be the gap of a nondegenerate kink for $\alpha$, and let $\hat\rho$ be a point in it that lies in a gap for all $\alpha'$ near $\alpha$, such that both ends $\rho_i(\alpha',\hat\rho)$ of this gap are continuous at $\alpha'=\alpha$. We claim that there are $s>0$ and $\gamma_0>0$ such that for all $|\alpha'-\alpha|\le s$ and all $0<\gamma\le\gamma_0$ the pressure $p_\gamma$ for $J=\alpha'J_0$ has a kink with one-sided derivatives within $\varepsilon$ of $\rho_1(\alpha',\hat\rho)$ and $\rho_2(\alpha',\hat\rho)$. Since the ends are continuous, it is enough to have derivatives within $\frac\varepsilon2$ of $\rho_1$ and $\rho_2$, and we may replace $\varepsilon$ by $\min(\varepsilon,\frac\Delta8)$.
+
+We go through the proof of Theorem~\ref{thm:main} with $\frac\varepsilon2$ in place of $\varepsilon$. The function $W$ and the numbers $\mu_*,p_*,\rho_1,\rho_2,c_W$ still belong to $\alpha$, and also the rule that defines the good and bad blocks and the walls. For each new minimizer the hidden shapes and the cuts are chosen again, in the same way and with the same constants. But the interaction and the numbers $j_k$ belong to $\alpha'J_0$, with $\frac\alpha2\le\alpha'\le2\alpha$. Now $\sum_kj_k=\alpha'$, and so $\alpha'$ stands in the place of $\alpha$ in the definitions of $m_b$ and $w_b'$ and in \eqref{eq:cut}. The averages $m_b$ are the same for all $\alpha'$. Then
+\[
+ a(n)-\mu n-\tfrac{\alpha'}2n^2=-p_*+W(n)-\tau n-\tfrac12(\alpha'-\alpha)n^2 .
+\]
+So the change from $\alpha$ to $\alpha'$ is an error of the same kind as $\tau n$, and we add $C|\alpha'-\alpha|$ to $\epsilon_1$. All other bounds hold for these $\alpha'$ with the same constants, because $\alpha'$ is between $\frac\alpha2$ and $2\alpha$. The function of $l$ in $\epsilon_1$ comes from the convergence of $p_\gamma$ to $p_{\rm vdW}$ in Lemma~\ref{lem:LP} (b). This convergence is uniform for $\mu$ and $\alpha'$ in bounded sets: because of the hard core the density and the energy per volume are bounded, so both functions are Lipschitz continuous in $(\mu,\alpha')$ with constants that do not depend on $\gamma$, and it is enough to have the convergence on a finite set of points. Hence Proposition~\ref{prop:gap} holds for all these $\alpha'$ with the same $\tau_0$ and $\gamma_0$. We choose first $\tau_0\le\frac12$, as small as we like, then $s\le\min\bigl(\frac\alpha2,\frac{\tau_0}{4\rho_{\rm cp}}\bigr)$ and $\delta$, and last $\gamma_0$.
+
+It remains to see the slopes of $p_\gamma$ at $\mu_*\pm\tau_0$. Let $\rho$ be a maximizer of $\mu\rho+\frac{\alpha'}2\rho^2-a(\rho)$ for $\mu=\mu_*+\tau$. Its value is at least the one at $\rho_1$, so
+\[
+ W(\rho)\ \le\ (\rho-\rho_1)\bigl(\tau+\tfrac12(\alpha'-\alpha)(\rho+\rho_1)\bigr) .
+\]
+Let $\frac{\tau_0}2\le|\tau|\le2\tau_0$ and $s\le\tau_0/(4\rho_{\rm cp})$. Then the last bracket has the sign of $\tau$, and its absolute value is at most $3\tau_0$. So for $\tau<0$ we have $\rho\le\rho_1$ and $c_W(\rho_1-\rho)^2\le3\tau_0(\rho_1-\rho)$, that is, $\rho_1-\frac{3\tau_0}{c_W}\le\rho\le\rho_1$. If we compare with $\rho_2$, we get $\rho_2\le\rho\le\rho_2+\frac{3\tau_0}{c_W}$ for $\tau>0$. These maximizers give the slopes of $p_{\rm vdW}$ for $\alpha'$ at a distance between $\frac{\tau_0}2$ and $2\tau_0$ from $\mu_*$. The convex function $p_\gamma$ differs from $p_{\rm vdW}$ by at most a number $\epsilon_1'$ that tends to zero for $\gamma\to0$. We compare the difference quotients on both sides of $\mu_*\pm\tau_0$ for the length $\frac{\tau_0}2$, and see that all slopes of $p_\gamma$ at $\mu_*-\tau_0$ and at $\mu_*+\tau_0$ are within $\frac{3\tau_0}{c_W}+\frac{4\epsilon_1'}{\tau_0}$ of $\rho_1$ and of $\rho_2$. This is less than $\frac\varepsilon2$ if first $\tau_0$ and then $\gamma_0$ is small. Now the claim follows as in the proof of Theorem~\ref{thm:main}~(b).
+
+\emph{Finitely many kinks.} By the proof of Theorem~\ref{thm:almost} almost every $\alpha\in[\alpha_a,\alpha_b]$ has a kink as in the first part, with a rational $\hat\rho$. Let $U_\alpha=(\alpha-s,\alpha+s)$ and $\gamma_\alpha$ be the interval and the number $\gamma_0$ that we have found for it. The union of all these $U_\alpha$ is open and contains almost all points of $[\alpha_a,\alpha_b]$. So it contains a compact subset of $[\alpha_a,\alpha_b]$ with a measure of at least $\alpha_b-\alpha_a-\eta$, and finitely many of the $U_\alpha$ cover this subset. Let $\mathcal T$ be the union of these finitely many $U_\alpha\cap[\alpha_a,\alpha_b]$, and let $\gamma_0$ be the smallest one of their numbers $\gamma_\alpha$.
+\end{proof}
+
+\section{Remarks}
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{What the theorem does not say.} The range that is needed is large, and the proof gives no useful number for it. The attraction between two particles is of the order $\gamma^d$. A well of a fixed depth, or with a range of the order of the diameter of the particles, is not covered. At the exceptional temperatures we have no result, and for a fixed force also not at the other temperatures outside of the set $\mathcal T$ in Theorem~\ref{thm:oneforce}. We do not say whether the dense phase is a liquid or a crystal.
+\item \emph{Where $d\ge2$ enters.} In one dimension a finite wall can have a gas on its left side and a liquid on its right side, so it cannot be hidden.
+\end{itemize}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{BovierZahradnik} A. Bovier and M. Zahradn\'ik,
+The low-temperature phase of Kac--Ising models,
+J. Stat. Phys. \textbf{87} (1997), 311--332.
+\href{https://doi.org/10.1007/BF02181490}{doi:10.1007/BF02181490}.
+
+\bibitem{BLRW} L. Bowen, R. Lyons, C. Radin and P. Winkler,
+Fluid--solid transition in a hard-core system,
+Phys. Rev. Lett. \textbf{96} (2006), 025701.
+\href{https://doi.org/10.1103/PhysRevLett.96.025701}{doi:10.1103/PhysRevLett.96.025701}.
+
+\bibitem{BLRWpackings} L. Bowen, R. Lyons, C. Radin and P. Winkler,
+A solidification phenomenon in random packings,
+SIAM J. Math. Anal. \textbf{38} (2006), 1075--1089.
+\href{https://doi.org/10.1137/050647785}{doi:10.1137/050647785}.
+
+\bibitem{CassandroPresutti} M. Cassandro and E. Presutti,
+\href{https://www.math-mprf.org/journal/articles/id759/}{Phase transitions in Ising systems with long but finite range interactions},
+Markov Process. Related Fields \textbf{2} (1996), no.~2, 241--262.
+
+\bibitem{DereudreRenaudChan} D. Dereudre and C. Renaud-Chan,
+Liquid--gas phase transition for Gibbs point process with Quermass interaction,
+Electron. J. Probab. \textbf{30} (2025), 1--32.
+\href{https://doi.org/10.1214/25-EJP1361}{doi:10.1214/25-EJP1361}.
+
+\bibitem{Georgii94} H.-O. Georgii,
+Large deviations and the equivalence of ensembles for Gibbsian particle systems with superstable interaction,
+Probab. Theory Related Fields \textbf{99} (1994), 171--195.
+\href{https://doi.org/10.1007/BF01199021}{doi:10.1007/BF01199021}.
+
+\bibitem{Georgii95} H.-O. Georgii,
+The equivalence of ensembles for classical systems of particles,
+J. Stat. Phys. \textbf{80} (1995), 1341--1378.
+\href{https://doi.org/10.1007/BF02179874}{doi:10.1007/BF02179874}.
+
+\bibitem{GeorgiiZessin} H.-O. Georgii and H. Zessin,
+Large deviations and the maximum entropy principle for marked point random fields,
+Probab. Theory Related Fields \textbf{96} (1993), 177--204.
+\href{https://doi.org/10.1007/BF01192132}{doi:10.1007/BF01192132}.
+
+\bibitem{HeLow} Q. He (contributor),
+Density coexistence for hard spheres with a long-range attractive pair interaction,
+\href{https://hexagonmath.org/2610.00734v1}{Hexagon 2610.00734v1} (2026), 21~pp.
+
+\bibitem{HJLP} Q. He, I. Jauslin, J. Lebowitz and R. Peled,
+Liquid--vapor transition in a model of a continuum particle system with finite-range modified Kac pair potential,
+Commun. Math. Phys. \textbf{407} (2026), no.~11, article~240.
+\href{https://doi.org/10.1007/s00220-026-05735-w}{doi:10.1007/s00220-026-05735-w}.
+\href{https://arxiv.org/abs/2510.24825}{arXiv:2510.24825}.
+
+\bibitem{Israel} R. B. Israel,
+Existence of phase transitions for long-range interactions,
+Commun. Math. Phys. \textbf{43} (1975), 59--68.
+\href{https://doi.org/10.1007/BF01609141}{doi:10.1007/BF01609141}.
+
+\bibitem{JohanssonRods} K. Johansson,
+Separation of phases at low temperatures in a one-dimensional continuous gas,
+Commun. Math. Phys. \textbf{141} (1991), 259--278.
+\href{https://doi.org/10.1007/BF02101505}{doi:10.1007/BF02101505}.
+
+\bibitem{Johansson} K. Johansson,
+On separation of phases in one-dimensional gases,
+Commun. Math. Phys. \textbf{169} (1995), 521--561.
+\href{https://doi.org/10.1007/BF02099311}{doi:10.1007/BF02099311}.
+
+\bibitem{KUH} M. Kac, G. E. Uhlenbeck and P. C. Hemmer,
+On the van der Waals theory of the vapor-liquid equilibrium. I. Discussion of a one-dimensional model,
+J. Math. Phys. \textbf{4} (1963), 216--228.
+\href{https://doi.org/10.1063/1.1703946}{doi:10.1063/1.1703946}.
+
+\bibitem{Kuratowski} K. Kuratowski,
+\emph{Topology}, Vol.~II, Academic Press, 1968.
+\href{https://doi.org/10.1016/C2013-0-11023-9}{doi:10.1016/C2013-0-11023-9}.
+
+\bibitem{LMP98} J. L. Lebowitz, A. E. Mazel and E. Presutti,
+Rigorous proof of a liquid-vapor phase transition in a continuum particle system,
+Phys. Rev. Lett. \textbf{80} (1998), 4701--4704.
+\href{https://doi.org/10.1103/PhysRevLett.80.4701}{doi:10.1103/PhysRevLett.80.4701}.
+
+\bibitem{LMP99} J. L. Lebowitz, A. Mazel and E. Presutti,
+Liquid--vapor phase transitions for systems with finite-range interactions,
+J. Stat. Phys. \textbf{94} (1999), 955--1025.
+\href{https://doi.org/10.1023/A:1004591218510}{doi:10.1023/A:1004591218510}.
+
+\bibitem{LebowitzPenrose} J. L. Lebowitz and O. Penrose,
+Rigorous treatment of the van der Waals--Maxwell theory of the liquid--vapor transition,
+J. Math. Phys. \textbf{7} (1966), 98--113.
+\href{https://doi.org/10.1063/1.1704821}{doi:10.1063/1.1704821}.
+
+\bibitem{OpenAIcore} OpenAI,
+A continuum temperature singularity for a radial pair potential,
+preprint, September 24, 2026,
+\href{https://github.com/openai/math}{github.com/openai/math}, entry 228.
+
+\bibitem{OpenAItail} OpenAI,
+A radial continuum phase transition with algebraic decay,
+preprint, September 24, 2026,
+\href{https://github.com/openai/math}{github.com/openai/math}, entry 228.
+
+\bibitem{Presutti} E. Presutti,
+\emph{Scaling Limits in Statistical Mechanics and Microstructures in Continuum Mechanics},
+Theoretical and Mathematical Physics, Springer, Berlin, Heidelberg, 2009.
+\href{https://doi.org/10.1007/978-3-540-73305-8}{doi:10.1007/978-3-540-73305-8}.
+
+\bibitem{PulvirentiTsagkarogiannis} E. Pulvirenti and D. Tsagkarogiannis,
+Phase transitions and coarse-graining for a system of particles in the continuum,
+in: From Particle Systems to Partial Differential Equations III, Springer Proc. Math. Stat. (2016), 263--283.
+\href{https://doi.org/10.1007/978-3-319-32144-8_13}{doi:10.1007/978-3-319-32144-8\_13}.
+\href{https://arxiv.org/abs/1512.00781}{arXiv:1512.00781}.
+
+\bibitem{Ruelle71} D. Ruelle,
+Existence of a phase transition in a continuous classical system,
+Phys. Rev. Lett. \textbf{27} (1971), 1040--1041.
+\href{https://doi.org/10.1103/PhysRevLett.27.1040}{doi:10.1103/PhysRevLett.27.1040}.
+
+\bibitem{Shearer} F. R. K. Chung, R. L. Graham, P. Frankl and J. B. Shearer,
+Some intersection theorems for ordered sets and graphs,
+J. Combin. Theory Ser. A \textbf{43} (1986), 23--37.
+\href{https://doi.org/10.1016/0097-3165(86)90019-1}{doi:10.1016/0097-3165(86)90019-1}.
+
+\bibitem{WidomRowlinson} B. Widom and J. S. Rowlinson,
+New model for the study of liquid--vapor phase transitions,
+J. Chem. Phys. \textbf{52} (1970), 1670--1684.
+\href{https://doi.org/10.1063/1.1673203}{doi:10.1063/1.1673203}.
+
+\end{thebibliography}
+\end{document}
