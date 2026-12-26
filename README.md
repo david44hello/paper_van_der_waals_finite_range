@@ -1,9 +1,9 @@
 # Weak Attraction of Long but Finite Range Makes the Density of Hard Spheres Jump, as in the Theory of van der Waals
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-26)  
+**Version:** `v2` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/MGTJT.GJFMH  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25654638  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25659803  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25654637
 
 ## Abstract
@@ -12,31 +12,37 @@ Hard spheres with a weak attraction of long range should have a transition betwe
 
 ## Lean 4 Verification
 
-Lean 4 and nanoda 0.4.32 checked the proofs of Theorems 1.1, 1.2, and 1.3. The three statements compared by `lake comparator` use only Lean's three standard axioms. No outside results are assumed.
+Lean 4 checked the proofs of Theorems 1.1, 1.2, and 1.3 using only Lean's three standard axioms, with no outside results assumed. `lake comparator` compared three statements — Theorem 1.1, the almost-every-α claim of the abstract, and Theorem 1.3 — and `nanoda 0.4.32` independently checked those three proofs. Theorem 1.2 (both parts) is proved in the Lean library outside that comparison.
 
 The Lean statements are formulated in terms of the attraction strength α; translating the almost-everywhere and measure bounds to physical temperature T = 1/α on a compact positive interval is outside Lean. See [the statements and their scope](lean/README.md).
 
 Lean 4 source: https://github.com/david44hello/paper_van_der_waals_finite_range/tree/main/lean
 
+Theorem numbers as in version 2 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_van_der_waals_finite_range/
+
 ## Contents
 
-- `paper/van_der_waals_transition_finite_range_v1.pdf`: the paper (v1, 14 pages).
-- `paper/van_der_waals_transition_finite_range_v1.tex`: its LaTeX source.
-- `lean/`: Lean 4 formalization of the main theorems (see [`lean/README.md`](lean/README.md)).
+- `paper/van_der_waals_transition_finite_range_v2.pdf`: the paper (v2, 14 pages).
+- `paper/van_der_waals_transition_finite_range_v2.tex`: its LaTeX source.
+- `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean files and root documentation are licensed under the [Apache License 2.0](LICENSE-APACHE). See [LICENSE](LICENSE) for details.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, and for the files of other public libraries in `lean/` their authors, see `NOTICE`. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1.01`** — [`timestamps/v1.01/TIMESTAMP_PROOF.md`](timestamps/v1.01/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1.01/SHA256SUMS.txt`](timestamps/v1.01/SHA256SUMS.txt) (90 files: lean/) | RFC 3161 (DigiCert): `2026-12-26 14:12:28 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-26 14:12 UTC`)
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 11:25:19 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981682** (`2026-12-26 11:40:34 UTC`)
+- **`v1.01`** — [`timestamps/v1.01/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_van_der_waals_finite_range/blob/main/timestamps/v1.01/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1.01/SHA256SUMS.txt`](https://github.com/david44hello/paper_van_der_waals_finite_range/blob/main/timestamps/v1.01/SHA256SUMS.txt) (90 files: lean/) | RFC 3161 (DigiCert): `2026-12-26 14:12:28 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-26 14:12 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_van_der_waals_finite_range/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_van_der_waals_finite_range/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 11:25:19 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981682** (`2026-12-26 11:40:34 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
