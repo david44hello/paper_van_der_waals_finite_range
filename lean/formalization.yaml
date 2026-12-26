@@ -1,0 +1,130 @@
+version: v0.4
+project:
+  name: >-
+    The van der Waals transition at finite range for hard spheres with a weak pair attraction
+  description: >-
+    The particles are points in R^d, d >= 2, with mutual Euclidean distances of at least 1. Two particles at the distance vector x have
+    the energy phi(x) - gamma^d J(gamma x), with an even Borel measurable short force phi of finite range that is bounded for lengths of at least 1, and an even, nonnegative, bounded and Borel measurable long force J that is
+    almost everywhere continuous, zero outside of [-1,1]^d, and has a positive integral. For small gamma > 0 this is a weak attraction with the finite range 1/gamma.
+    The theory of van der Waals and Maxwell has the pressure p_vdW(mu) = max over rho of mu rho + alpha rho^2/2 - a(rho), where a is
+    the free energy per volume without the long force and alpha is the integral of J.
+    Theorem 1.1: let p_vdW have a kink at mu_* with the smallest and the largest maximizing
+    density rho_1 < rho_2. Let it be nondegenerate: for some c > 0 and all rho the maximum exceeds the value at rho by at least c min(|rho - rho_1|^2, |rho - rho_2|^2). Then for every fixed small gamma > 0 each ergodic equilibrium state with a chemical potential within tau_0 of mu_*
+    has a density near rho_1 or near rho_2, and at some mu_gamma within tau_0 of mu_* the pressure has a kink. Here tau_0 > 0 does not depend on gamma. Its one-sided derivatives are near rho_1 and rho_2 and are the densities
+    of two ergodic equilibrium states, and the free energy is affine between two densities near rho_1 and rho_2.
+    The second statement is the claim of the abstract in terms of alpha. It joins the kink and the affine free energy of Theorem 1.1 (b) with the first half of Theorem 1.2. Let J = alpha J_0 with a fixed J_0 of integral 1. For almost every alpha above alpha_c, the infimum of all alpha for which a - alpha rho^2/2 is not convex, p_vdW has a kink, all its kinks are nondegenerate, and
+    for each of its kinks and all small enough gamma > 0 the pressure has a kink with one-sided derivatives near the two densities rho_1 < rho_2, and the free energy is affine between two densities near them.
+    Theorem 1.3: for each interval [alpha_a, alpha_b] with alpha_c < alpha_a < alpha_b and each eta > 0 one gamma_0 > 0 is enough for all alpha in a finite union of
+    intervals that covers [alpha_a, alpha_b] up to a set of measure at most eta: for each such alpha there is a kink of p_vdW such that for all 0 < gamma <= gamma_0 the pressure has a kink with one-sided derivatives near its two densities.
+    For hard spheres with a fixed attraction alpha is proportional to the inverse temperature. The Lean statements are about alpha.
+    An equilibrium state is a probability measure on the configurations that is invariant under all translations of R^d and minimizes
+    e - mu rho - s among these measures, with the energy e, the density rho and the entropy s per volume. It is ergodic if it is ergodic under all translations of R^d.
+    No result of others is assumed.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.stat-mech, math.PR]
+  msc2020: [82B26, 82B21, 60G55]
+sources:
+- title: "Weak Attraction of Long but Finite Range Makes the Density of Hard Spheres Jump, as in the Theory of van der Waals"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25654637
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25654637
+  relationship: formalizes
+  note: "All versions. Theorem numbers and the claims here refer to version 1, DOI 10.5281/zenodo.25654638."
+- title: "Rigorous treatment of the van der Waals-Maxwell theory of the liquid-vapor transition"
+  authors: [J. L. Lebowitz, O. Penrose]
+  id: 10.1063/1.1704821
+  type: paper
+  location: https://doi.org/10.1063/1.1704821
+  relationship: background
+  note: "The limit of an infinite range. The estimates that are used are proved here, no result is assumed from it."
+- title: "Large deviations and the maximum entropy principle for marked point random fields"
+  authors: [H.-O. Georgii, H. Zessin]
+  id: 10.1007/BF01192132
+  type: paper
+  location: https://doi.org/10.1007/BF01192132
+  relationship: background
+  note: "Compactness of the translation invariant states with bounded entropy. Proved here for configurations with hard core."
+- title: "Large deviations and the equivalence of ensembles for Gibbsian particle systems with superstable interaction"
+  authors: [H.-O. Georgii]
+  id: 10.1007/BF01199021
+  type: paper
+  location: https://doi.org/10.1007/BF01199021
+  relationship: background
+  note: "The variational principle for the pressure. Proved here for the pair energies of the paper."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    The van der Waals transition at finite range for hard spheres with a weak pair attraction
+  abstract: >-
+    For hard spheres in two or more dimensions with a weak attractive pair force of long but finite range, for example a wide and
+    shallow square well, the pressure as a function of the chemical potential has a kink, and the free energy is affine between two
+    densities that are close to those of Maxwell's rule. Let alpha be the integral of the attraction, which for a fixed force is proportional to the inverse temperature.
+    This holds for almost every alpha above alpha_c, the infimum of all alpha for which the free energy a of the hard spheres alone minus alpha rho^2/2 is not convex,
+    if the range is long enough, depending on alpha. For each closed and bounded
+    interval of alpha above alpha_c and each eta > 0 one finite range is enough for the kink of the pressure for all
+    alpha of the interval, except for a set of measure at most eta. Nothing is assumed about the hard spheres alone.
+status:
+  scope: >-
+    Theorem 1.1, Theorem 1.3, and the claim of the abstract on almost every temperature in terms of alpha, which joins a part of Theorem 1.1 (b) with the first half of Theorem 1.2. The library also proves Theorem 1.2 with both parts, Lemma 2.1 (the variational principle) for states that are invariant under all translations, the compactness of
+    the translation invariant states with entropy bounded below, and that for some alpha > 0 hard spheres with a square well satisfy the assumptions of Theorem 1.1. These
+    are not a part of the comparison. Not formalized are the identification of the equilibrium states with the translation invariant Gibbs measures,
+    which the paper cites and does not use in the proof, the convergence of the pressure to p_vdW for all mu as a statement of its own, the step from alpha to the temperature T = 1/alpha, the remarks in Section 1, all of Section 6 (Remarks), and the discussion of earlier work.
+    The other lemmas and propositions are steps of the proof. Lean proves what the theorems need from them. In another or a weaker form than in the paper are Lemma 3.6 (the cost of one layer),
+    Lemma 3.7 (b) (without the layer and the type of the second block), Proposition 4.1 (not as an inequality of its own), Proposition 4.2 (with a larger error)
+    and Proposition 5.1 (for equilibrium states that are ergodic under all translations). CLAIM_MAP.tsv has the details.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The hard core is a condition on the configurations and not an infinite value of phi. The free energies are defined as the Legendre
+    transforms of the pressures, with values in the extended real numbers. The paper says this for the free energy with the long force. The proof differs from
+    the paper in some steps: relative entropies in finite cubes in place of conditional entropies for infinite sigma-fields, a finite number of
+    independent copies in a finite cube, one cut for all walls, and a discrete proof that the boundary of a hull is connected.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: VdW
+  statements:
+  - source: "Theorem 1.1. For d >= 2, a nondegenerate kink of p_vdW at mu_* and each epsilon > 0 there are gamma_0 > 0 and tau_0 > 0 such that for every fixed gamma with 0 < gamma <= gamma_0 the following holds. The ergodic equilibrium states with mu within tau_0 of mu_* have densities within epsilon of rho_1 or rho_2. At some mu within tau_0 of mu_* the pressure has a kink with slopes within epsilon of rho_1 and rho_2, which are the densities of two ergodic equilibrium states there. The free energy is finite and affine on [rho_1 + epsilon, rho_2 - epsilon]."
+    lean: VdW.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "The claim of the abstract with alpha in place of the temperature, from Theorem 1.1 (b) and the first half of Theorem 1.2. For d >= 2, J = alpha J_0 with an integral of J_0 equal to 1, and almost every alpha > alpha_c there is a kink of p_vdW, and all its kinks are nondegenerate. For each of them, with the densities rho_1 < rho_2, each epsilon > 0 and all small enough gamma > 0, depending on epsilon, the pressure has a kink with slopes within epsilon of rho_1 and rho_2, and the free energy is finite and affine on [rho_1 + epsilon, rho_2 - epsilon]."
+    lean: VdW.theorem_1_1_almost_every
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3. For d >= 2, J = alpha J_0 with an integral of J_0 equal to 1, alpha_c < alpha_a < alpha_b and epsilon, eta > 0 there are gamma_0 > 0 and a finite union T of intervals in [alpha_a, alpha_b] with a complement of measure at most eta, such that for each alpha in T there is a kink of p_vdW with densities rho_1 < rho_2, and for all 0 < gamma <= gamma_0 the pressure has a kink whose left derivative is within epsilon of rho_1 and whose right derivative is within epsilon of rho_2."
+    lean: VdW.theorem_1_3
+    module: RegistryChallenge
+    status: proved
