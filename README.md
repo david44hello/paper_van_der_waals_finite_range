@@ -1,14 +1,14 @@
 # Weak Attraction of Long but Finite Range Makes the Density of Hard Spheres Jump, as in the Theory of van der Waals
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-26)  
+**Version:** `v3` (2026-12-27)  
 **Permanent record:** https://mathpreprints.org/MGTJT.GJFMH  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25659803  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25683335  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25654637
 
 ## Abstract
 
-Hard spheres with a weak attraction of long range should have a transition between a gas and a liquid. Lebowitz and Penrose derived the theory of van der Waals and Maxwell in 1966, in the limit in which the range of the attraction is infinite. We prove that the transition of this theory is there at finite range. For hard spheres in two or more dimensions with a weak attractive pair force of long but finite range, for example a wide and shallow square well, the pressure as a function of the chemical potential has a kink, and the free energy is exactly affine between two densities that are close to those of Maxwell's rule. This holds at almost every temperature at which the theory of van der Waals and Maxwell has a jump of the density, if the range is long enough, depending on the temperature. For each closed and bounded interval of such temperatures and each η > 0 there is one force with a fixed finite range that has the transition at all temperatures of the interval, except for a set of measure at most η. We assume nothing about the hard spheres alone, and no expansion and no decay of correlations is used. So we do not know whether the dense phase is a liquid or a crystal. The forces act only between pairs, and all particles are of the same kind. The new step in the proof is to compare an equilibrium state with states that are glued together from pieces of independent copies of the same state.
+Hard spheres with a weak attraction of long range should have a transition between a gas and a liquid. Lebowitz and Penrose derived the theory of van der Waals and Maxwell in 1966, in the Kac limit in which the range of the attraction tends to infinity while its strength weakens with fixed integral. We prove that a density jump of this theory persists at finite range. For hard spheres in two or more dimensions with a Kac attractive pair potential of long but finite range, for example a wide and shallow square well of fixed integral, the pressure as a function of the chemical potential has a kink, and the free energy is exactly affine between two densities that are close to those of Maxwell's rule. This holds at almost every temperature at which the theory of van der Waals and Maxwell has a jump of the density, if the range is long enough, depending on the temperature and the closeness to Maxwell's rule. For each closed and bounded interval of such temperatures and each η > 0 there is one such force with a fixed finite range that has a density jump at all temperatures of the interval, except for a set of measure at most η. We assume nothing about the hard spheres alone, and no expansion and no decay of correlations is used. So we prove nothing about the structure of either phase, and the dense phase may be a crystal. The forces act only between pairs, and all particles are of the same kind. The new step in the proof is to compare an equilibrium state with states that are glued together from pieces of independent copies of the same state.
 
 ## Lean 4 Verification
 
@@ -18,14 +18,15 @@ The Lean statements are formulated in terms of the attraction strength α; trans
 
 Lean 4 source: https://github.com/david44hello/paper_van_der_waals_finite_range/tree/main/lean
 
-Theorem numbers as in version 2 of the paper.
+Theorem numbers as in version 3 of the paper.
 
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_van_der_waals_finite_range/
 
 ## Contents
 
-- `paper/van_der_waals_transition_finite_range_v2.pdf`: the paper (v2, 14 pages).
-- `paper/van_der_waals_transition_finite_range_v2.tex`: its LaTeX source.
+- `paper/van_der_waals_transition_finite_range_v3.pdf`: the paper (v3, 18 pages).
+- `paper/van_der_waals_transition_finite_range_v3.tex`: its LaTeX source.
+- `paper/figures/fig1_phase_coverage.pdf, paper/figures/fig2_thermodynamics.pdf, paper/figures/fig3_gluing_construction.pdf`: the figures.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
